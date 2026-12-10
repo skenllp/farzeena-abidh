@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var C = window.WEDDING, R = C.reception, B = C.bride, G = C.groom;
+  var C = window.WEDDING, R = C.nikah, B = C.bride, G = C.groom;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
@@ -21,7 +21,7 @@
   /* ---------- Gate ---------- */
   $("#gNames").innerHTML = esc(B.first) + " <em>&amp;</em> " + esc(G.first);
   $("#gAr").textContent = B.arabic + " و " + G.arabic;
-  $("#gDate").textContent = "Reception · " + R.dateLong.replace(/^\w+, /, "");
+  $("#gDate").textContent = "Nikah · " + R.dateLong.replace(/^\w+, /, "");
   var gateItems = $$("#gate .rv");
   gateItems.forEach(function (el, i) { el.style.setProperty("--d", (0.2 + i * 0.18) + "s"); });
   window.addEventListener("load", function () { requestAnimationFrame(function () { gateItems.forEach(function (e) { e.classList.add("in"); }); setTimeout(function () { gateItems.forEach(function (e) { e.style.removeProperty("--d"); }); }, 3500); }); });
@@ -36,13 +36,14 @@
     for (var k = 1; k <= n; k++) h += '<div class="d' + (k === d.getDate() ? " on" : "") + '">' + k + "</div>";
     return '<div class="calc rv"><div class="hd"><div><h3>' + d.toLocaleString("en", { month: "long" }) + '</h3><div class="ar">يناير</div></div><div class="yr">' + d.getFullYear() + '</div></div>' +
       '<div class="gridw"><div class="grid">' + h + '</div></div>' +
-      '<div class="ft"><span>Sun, ' + d.getDate() + " " + d.toLocaleString("en", { month: "short" }) + "</span><i>" + esc(B.first) + " &amp; " + esc(G.first) + "</i><span>" + esc(R.time.replace(" onwards", "")) + "</span></div></div>";
+      '<div class="ft"><span>Sun, ' + d.getDate() + " " + d.toLocaleString("en", { month: "short" }) + "</span><i>" + esc(B.first) + " &amp; " + esc(G.first) + "</i><span>Nikah</span></div></div>";
   }
   function calLink() {
-    var t = encodeURIComponent(B.first + " & " + G.first + " — Wedding Reception"), l = encodeURIComponent(R.venue + ", " + R.location),
-        dt = encodeURIComponent("With the blessings of Allah, we invite you to the wedding reception of " + B.first + " & " + G.first + ". Directions: " + R.mapsUrl);
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + t + "&dates=" + R.calendar.start + "/" + R.calendar.end + "&details=" + dt + "&location=" + l;
+    var t = encodeURIComponent(B.first + " & " + G.first + " — Nikah"), l = encodeURIComponent(R.venue + ", " + R.location),
+        dt = encodeURIComponent("With the blessings of Allah, we invite you to the Nikah of " + B.first + " & " + G.first + ". Directions: " + R.mapsUrl);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + t + "&dates=" + R.dateISO.replace(/-/g, "") + "/" + new Date(Date.parse(R.dateISO + "T00:00:00Z") + 864e5).toISOString().slice(0, 10).replace(/-/g, "") + "&details=" + dt + "&location=" + l;
   }
+  function grand(w) { return '<div class="grand">' + w.grand.map(function (g) { return '<div><small>' + esc(g.label) + "</small>" + g.lines.map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + "</div>"; }).join("") + "</div>"; }
   function fact(en, ar, main, sub, cls) { return '<div class="fact"><h4>' + en + "<span>" + ar + "</span></h4><p" + (cls ? ' class="' + cls + '"' : "") + ">" + main + (sub ? "<small>" + sub + "</small>" : "") + "</p></div>"; }
 
   function render() {
@@ -52,17 +53,18 @@
       '<figure class="ayah rv"><p class="arabic" lang="ar" dir="rtl">' + C.ayahArabic + "</p><blockquote>" + esc(C.ayahEnglish) + "</blockquote><figcaption>" + esc(C.ayahRef) + "</figcaption></figure>" +
       '<div class="blessbox rv"><p class="arabic" lang="ar" dir="rtl">بَارَكَ ٱللَّٰهُ لَهُمَا</p><p class="names">' + esc(B.parentsShort) + " &amp; " + esc(G.parentsShort) + '</p>' +
         '<p class="ann">With the grace and blessings of Almighty Allah, <strong style="font-weight:400">' + esc(names(B)) + '</strong> are delighted to announce the forthcoming wedding of their <b>beloved daughter</b>.</p></div>' +
-      '<div class="person rv"><h2>' + esc(B.name) + '</h2><p class="ar">' + esc(B.arabic) + '</p><p class="parents">' + esc(B.parentsLine) + "</p><address>" + lines(B.address) + "</address></div>" +
+      '<div class="person rv"><h2>' + esc(B.name) + '</h2><p class="ar">' + esc(B.arabic) + '</p><p class="parents">' + esc(B.parentsLine) + "</p><address>" + lines(B.address) + "</address>" + grand(B) + "</div>" +
       '<div class="amp rv">&amp;</div>' +
-      '<div class="person rv" style="margin-top:1.2rem"><h3>' + esc(G.name) + '</h3><p class="ar">' + esc(G.arabic) + '</p><p class="parents">' + esc(G.parentsLine) + "</p><address>" + lines(G.address) + "</address></div>" + div +
-      '<p class="ann rv">With the blessings of Allah, you are warmly invited to the wedding reception</p>' +
-      '<div class="pill rv"><small>' + esc(R.dayName) + '</small><span class="d"><b>17</b><small>January 2027</small></span><small>' + esc(R.time.replace(" onwards", "")) + '</small></div>' +
+      '<div class="person rv" style="margin-top:1.2rem"><h3>' + esc(G.name) + '</h3><p class="ar">' + esc(G.arabic) + '</p><p class="parents">' + esc(G.parentsLine) + "</p><address>" + lines(G.address) + "</address>" + grand(G) + "</div>" + div +
+      '<p class="ann rv">With the blessings of Allah, you are warmly invited to the Nikah ceremony</p>' +
+      '<div class="pill rv"><small>' + esc(R.dayName) + '</small><span class="d"><b>17</b><small>January 2027</small></span><small>Nikah</small></div>' +
       '<p class="venue rv">' + esc(R.venue) + '</p><p class="place rv">' + esc(R.location) + "</p>" +
+      '<a class="link rv" target="_blank" rel="noopener" href="' + R.mapsUrl + '">View Location' + arrow + "</a>" +
     "</div></section>" +
 
     '<section class="sec" id="celebration"><div class="stdate">' +
       '<div><p class="arabic big rv" lang="ar" dir="rtl">احفظوا الموعد</p><h2 class="rv">Save the Date</h2><p class="sub rv">Mark the blessed day</p>' +
-        '<p class="when rv">' + esc(R.dateLong) + "<br>" + esc(R.time) + '</p><p class="isa rv">In Sha Allah</p>' +
+        '<p class="when rv">' + esc(R.dateLong) + '<br>The Nikah Ceremony</p><p class="isa rv">In Sha Allah</p>' +
         '<a class="cta rv" target="_blank" rel="noopener" href="' + calLink() + '">Save to Google Calendar</a></div>' +
       calendar() + "</div></section>" +
 
@@ -73,31 +75,30 @@
       '<div class="cd rv" id="cd"><div><b id="cD">0</b><small>Days<span>أيام</span></small></div><div><b id="cH">0</b><small>Hours<span>ساعات</span></small></div><div><b id="cM">0</b><small>Minutes<span>دقائق</span></small></div><div><b id="cS">0</b><small>Seconds<span>ثوانٍ</span></small></div></div>' +
       '<p class="foot rv">' + esc(C.closingDate) + " · IN SHA ALLAH</p></section>" +
 
-    '<section class="sec celeb" id="ceremony"><span class="arpill rv" lang="ar" dir="rtl">حفل الزفاف</span><h2 class="t rv">The Celebration</h2>' +
-      '<p class="celeb-sub rv">Two blessed gatherings, one joyful beginning</p>' +
-      '<div class="evs">' +
-        '<article class="ev rv"><span class="ico">' + ICON.rings + '</span><h3>Nikah</h3><div class="rule2"><i></i></div>' +
-          '<p class="chip">' + esc(C.nikah.dateNote) + '</p>' +
-          '<div class="row"><span class="ri">' + ICON.clock + '</span><div><small>Time <em lang="ar" dir="rtl">الوقت</em></small><p>' + esc(C.nikah.time) + '</p></div></div>' +
-          '<div class="row"><span class="ri">' + ICON.pin + '</span><div><small>Venue <em lang="ar" dir="rtl">المكان</em></small><p>' + esc(C.nikah.venue) + '</p><span class="loc">' + esc(C.nikah.location) + '</span></div></div>' +
-        '</article>' +
-        '<div class="evmid" aria-hidden="true"><span></span><img src="assets/img/monogram.webp" alt="" width="64" height="64"><span></span></div>' +
-        '<article class="ev feat rv"><span class="ico">' + ICON.star + '</span><h3>Reception</h3><div class="rule2"><i></i></div>' +
-          '<div class="bigdate"><small>' + esc(R.dayName) + '</small><b>17</b><small>January 2027</small></div>' +
-          '<div class="row"><span class="ri">' + ICON.clock + '</span><div><small>Time <em lang="ar" dir="rtl">الوقت</em></small><p>' + esc(R.time) + '</p></div></div>' +
-          '<div class="row"><span class="ri">' + ICON.pin + '</span><div><small>Venue <em lang="ar" dir="rtl">المكان</em></small><p>' + esc(R.venue) + '</p><span class="loc">' + esc(R.location) + '</span></div></div>' +
-          '<a class="cta" target="_blank" rel="noopener" href="' + R.mapsUrl + '">Get Directions</a>' +
-          '<a class="link" target="_blank" rel="noopener" href="' + calLink() + '">Add to Calendar' + arrow + '</a>' +
-        '</article>' +
-      '</div></section>' +
+    '<section class="sec celeb" id="ceremony"><span class="arpill rv" lang="ar" dir="rtl">عقد النكاح</span><h2 class="t rv">The Nikah Ceremony</h2>' +
+      '<p class="celeb-sub rv">Join us as we begin this blessed journey</p>' +
+      '<div class="evs"><article class="ev feat rv"><span class="ico">' + ICON.rings + '</span><h3>Nikah</h3><div class="rule2"><i></i></div>' +
+        '<div class="bigdate"><small>' + esc(R.dayName) + '</small><b>17</b><small>January 2027</small></div>' +
+        '<div class="row"><span class="ri">' + ICON.pin + '</span><div><small>Venue <em lang="ar" dir="rtl">المكان</em></small><p>' + esc(R.venue) + '</p><span class="loc">' + esc(R.location) + '</span></div></div>' +
+        '<a class="cta" target="_blank" rel="noopener" href="' + R.mapsUrl + '">Get Directions</a>' +
+        '<a class="link" target="_blank" rel="noopener" href="' + calLink() + '">Add to Calendar' + arrow + '</a>' +
+      '</article>' +
+      '<div class="evmid" aria-hidden="true"><span></span><i></i><span></span></div>' +
+      '<article class="ev recep rv"><h3>Reception</h3><div class="rule2"><i></i></div>' +
+        '<p class="rdate">' + esc(C.reception.dateLong) + '</p>' +
+        '<div class="row"><span class="ri">' + ICON.pin + '</span><div><small>Venue <em lang="ar" dir="rtl">المكان</em></small><p>' + esc(C.reception.venue) + '</p><span class="loc">' + esc(C.reception.location) + '</span></div></div>' +
+      '</article></div></section>' +
+
+    '<section class="sec memories" id="memories"><h2 class="mt rv">' + esc(C.memories.title) + '</h2><p class="celeb-sub rv">' + esc(C.memories.sub) + '</p>' +
+      '<div class="mem"><figure class="m1 rv"><img src="' + C.memories.portrait + '" alt="Abidh and Farzeena as children" loading="lazy" width="1092" height="953"></figure>' +
+      '<figure class="m2 rv"><img src="' + C.memories.polaroid + '" alt="Abidh and Farzeena as children in festive attire" loading="lazy" width="1121" height="1403"></figure>' +
+      '<figure class="m3 rv"><img src="' + C.memories.proposal + '" alt="Abidh offering Farzeena a bouquet, illustrated keepsake" loading="lazy" width="941" height="756"></figure></div></section>' +
 
     '<section class="sec" id="blessings"><div class="reg">' +
       '<p class="ann rv">' + esc(C.closingMessage) + "</p>" + div +
-      '<p class="invite-line rv">' + esc(C.inviteLine) + '</p><p class="dua rv">' + esc(C.dua) + "</p>" +
+      '<p class="nogift rv">' + esc(C.noGiftNote) + '</p><div class="dv rv"><span></span><i></i><span></span></div><p class="invite-line rv">' + esc(C.inviteLine) + '</p><p class="dua rv">' + esc(C.dua) + "</p>" +
       '<p class="regards-t rv">With Warm Regards</p>' +
-      [B, G].map(function (w, i) {
-        return '<div class="from rv"><small>' + (i ? "Along with the family of " : "From the family of ") + esc(w.first) + '</small><p class="pp">' + esc(names(w)) + "</p>" + w.elders.map(function (e) { return "<p>" + esc(e) + "</p>"; }).join("") + "</div>";
-      }).join("") +
+      C.regards.map(function (r) { return '<div class="from rv"><small>' + esc(r.label) + '</small>' + r.names.map(function (n) { return '<p class="pp">' + esc(n) + "</p>"; }).join("") + "</div>"; }).join("") +
       '<p class="end rv"><img class="end-medal" src="assets/img/monogram.webp" alt="" width="70" height="70"><br>' + esc(C.closingDate) + "</p></div></section>";
     watch(); tick();
   }

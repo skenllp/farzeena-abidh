@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farzeena &amp; Abidh — The Wedding Invitation · 17 January 2027</title>
+<meta name="description" content="With the blessings of Allah, the family of Farzeena P.A. invites you to the wedding of Farzeena &amp; Abidh. Reception on Sunday, 17 January 2027, Thrissur.">
+<meta name="theme-color" content="#FBF3EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<!-- Replace SITE_URL with your deployed domain so WhatsApp shows the thumbnail -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Farzeena &amp; Abidh — The Wedding Invitation">
+<meta property="og:description" content="With the blessings of Allah, we invite you to the wedding of Farzeena &amp; Abidh · 17 January 2027">
+<meta property="og:image" content="https://SITE_URL/assets/img/og-thumbnail.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://SITE_URL/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+<div class="bar" id="bar">
+  <button class="tool" id="musicBtn" aria-label="Play music" hidden>
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+  </button>
+  <button class="tool" id="shareBtn" aria-label="Share invitation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="6" cy="12" r="2.2"/><circle cx="17.5" cy="6" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/><path d="M8 11l7.5-4M8 13l7.5 4"/></svg></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<header class="gate" id="gate">
+  <div class="gate-in">
+    <p class="arabic bism rv" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <p class="kicker rv">The Wedding of</p>
+    <h1 class="gnames rv" id="gNames"></h1>
+    <p class="arabic gar rv" id="gAr" lang="ar" dir="rtl"></p>
+    <p class="gdate rv" id="gDate"></p>
+    <div class="arch rv" aria-hidden="true">
+      <svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid meet">
+        <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8E6DF"/></linearGradient></defs>
+        <path d="M24 408V196C24 126 112 98 150 26C188 98 276 126 276 196V408Z" fill="url(#ag)" stroke="#B69A6A" stroke-width="1.5"/>
+        <path d="M38 396V198C38 136 118 110 150 50C182 110 262 136 262 198V396Z" fill="none" stroke="#E2CFA5" stroke-width="1"/>
+        <circle cx="150" cy="14" r="5" fill="none" stroke="#B69A6A" stroke-width="1.5"/><path d="M150 19V28" stroke="#B69A6A" stroke-width="1.5"/>
+      </svg>
+      <div class="in"><img src="assets/img/monogram.webp" alt="" width="170" height="170"><small>Invitation</small></div>
+    </div>
+    <button class="btn rv" id="openBtn"><span>Open Invitation</span></button>
+  </div>
+</header>
+
+<main id="content" hidden></main>
+<audio id="bgm" loop preload="none"></audio>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

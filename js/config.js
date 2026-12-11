@@ -20,7 +20,6 @@ window.WEDDING = {
   ayahEnglish: "And among His signs is that He created for you partners from among yourselves, that you may find tranquility in them, and placed between you love and mercy.",
   ayahRef: "Qur’an 30:21",
 
-  closingMessage: "Your love, presence and prayers have always meant a great deal to our family. We would be honoured to share this blessed day with you.",
 
   /* The Nikah is the main event. No time is shown. */
   nikah: {
@@ -30,15 +29,11 @@ window.WEDDING = {
     countdownTarget: "2027-01-17T00:00:00+05:30"   // start of the day, IST
   },
 
-  /* Reception: details only, deliberately no map/location link. */
-  reception: { dateLong: "Sunday, 17 January 2027", venue: "S.A.M Palace Convention Center", location: "Muthulliyal" },
-
   noGiftNote: "With warm regards, we kindly request that no gifts be brought. Your presence and prayers are the only blessing we seek.",
 
   /* “With Warm Regards” */
   regards: [
-    { label: "From the family of Farzeena", names: ["Nizam P.A."] },
-    { label: "Along with the family of Abidh", names: ["Mr. Basheer (Late) & Mrs. Amina Basheer"] }
+    { label: "", names: ["Nizam P.A. and Megabooth Family"] }
   ],
 
   memories: {

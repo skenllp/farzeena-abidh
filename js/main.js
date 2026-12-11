@@ -69,7 +69,6 @@
       calendar() + "</div></section>" +
 
     '<section class="band" id="countdown">' +
-      '<p class="arabic rv" lang="ar" dir="rtl">' + C.ayahArabic + "</p><blockquote class=\"rv\">" + esc(C.ayahEnglish) + '</blockquote><p class="ref rv">' + esc(C.ayahRef) + "</p>" +
       '<div class="rule rv"><img src="assets/img/monogram.webp" alt="" width="84" height="84"></div>' +
       '<h2 class="rv">Counting the Days</h2>' +
       '<div class="cd rv" id="cd"><div><b id="cD">0</b><small>Days<span>أيام</span></small></div><div><b id="cH">0</b><small>Hours<span>ساعات</span></small></div><div><b id="cM">0</b><small>Minutes<span>دقائق</span></small></div><div><b id="cS">0</b><small>Seconds<span>ثوانٍ</span></small></div></div>' +
@@ -83,10 +82,6 @@
         '<a class="cta" target="_blank" rel="noopener" href="' + R.mapsUrl + '">Get Directions</a>' +
         '<a class="link" target="_blank" rel="noopener" href="' + calLink() + '">Add to Calendar' + arrow + '</a>' +
       '</article>' +
-      '<div class="evmid" aria-hidden="true"><span></span><i></i><span></span></div>' +
-      '<article class="ev recep rv"><h3>Reception</h3><div class="rule2"><i></i></div>' +
-        '<p class="rdate">' + esc(C.reception.dateLong) + '</p>' +
-        '<div class="row"><span class="ri">' + ICON.pin + '</span><div><small>Venue <em lang="ar" dir="rtl">المكان</em></small><p>' + esc(C.reception.venue) + '</p><span class="loc">' + esc(C.reception.location) + '</span></div></div>' +
       '</article></div></section>' +
 
     '<section class="sec memories" id="memories"><h2 class="mt rv">' + esc(C.memories.title) + '</h2><p class="celeb-sub rv">' + esc(C.memories.sub) + '</p>' +
@@ -95,10 +90,9 @@
       '<figure class="m3 rv"><img src="' + C.memories.proposal + '" alt="Abidh offering Farzeena a bouquet, illustrated keepsake" loading="lazy" width="941" height="756"></figure></div></section>' +
 
     '<section class="sec" id="blessings"><div class="reg">' +
-      '<p class="ann rv">' + esc(C.closingMessage) + "</p>" + div +
       '<p class="nogift rv">' + esc(C.noGiftNote) + '</p><div class="dv rv"><span></span><i></i><span></span></div><p class="invite-line rv">' + esc(C.inviteLine) + '</p><p class="dua rv">' + esc(C.dua) + "</p>" +
       '<p class="regards-t rv">With Warm Regards</p>' +
-      C.regards.map(function (r) { return '<div class="from rv"><small>' + esc(r.label) + '</small>' + r.names.map(function (n) { return '<p class="pp">' + esc(n) + "</p>"; }).join("") + "</div>"; }).join("") +
+      C.regards.map(function (r) { return '<div class="from rv">' + (r.label ? '<small>' + esc(r.label) + '</small>' : "") + r.names.map(function (n) { return '<p class="pp">' + esc(n) + "</p>"; }).join("") + "</div>"; }).join("") +
       '<p class="end rv"><img class="end-medal" src="assets/img/monogram.webp" alt="" width="70" height="70"><br>' + esc(C.closingDate) + "</p></div></section>";
     watch(); tick();
   }

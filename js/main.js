@@ -27,17 +27,6 @@
   window.addEventListener("load", function () { requestAnimationFrame(function () { gateItems.forEach(function (e) { e.classList.add("in"); }); setTimeout(function () { gateItems.forEach(function (e) { e.style.removeProperty("--d"); }); }, 3500); }); });
 
   /* ---------- Content ---------- */
-  function calendar() {
-    var d = new Date(R.dateISO + "T00:00:00"), first = new Date(d.getFullYear(), d.getMonth(), 1).getDay(),
-        n = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(), h = "";
-    var ar = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], en = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    en.forEach(function (x, i) { h += '<div class="h">' + x + "<span>" + ar[i] + "</span></div>"; });
-    for (var i = 0; i < first; i++) h += "<div></div>";
-    for (var k = 1; k <= n; k++) h += '<div class="d' + (k === d.getDate() ? " on" : "") + '">' + k + "</div>";
-    return '<div class="calc rv"><div class="hd"><div><h3>' + d.toLocaleString("en", { month: "long" }) + '</h3><div class="ar">يناير</div></div><div class="yr">' + d.getFullYear() + '</div></div>' +
-      '<div class="gridw"><div class="grid">' + h + '</div></div>' +
-      '<div class="ft"><span>Sun, ' + d.getDate() + " " + d.toLocaleString("en", { month: "short" }) + "</span><i>" + esc(B.first) + " &amp; " + esc(G.first) + "</i><span>Nikah</span></div></div>";
-  }
   function calLink() {
     var t = encodeURIComponent(B.first + " & " + G.first + " — Nikah"), l = encodeURIComponent(R.venue + ", " + R.location),
         dt = encodeURIComponent("With the blessings of Allah, we invite you to the Nikah of " + B.first + " & " + G.first + ". Directions: " + R.mapsUrl);
@@ -66,23 +55,13 @@
       '<div><p class="arabic big rv" lang="ar" dir="rtl">احفظوا الموعد</p><h2 class="rv">Save the Date</h2><p class="sub rv">Mark the blessed day</p>' +
         '<p class="when rv">' + esc(R.dateLong) + '<br>The Nikah Ceremony</p><p class="isa rv">In Sha Allah</p>' +
         '<a class="cta rv" target="_blank" rel="noopener" href="' + calLink() + '">Save to Google Calendar</a></div>' +
-      calendar() + "</div></section>" +
+      "</div></section>" +
 
     '<section class="band" id="countdown">' +
       '<div class="rule rv"><img src="assets/img/monogram.webp" alt="" width="84" height="84"></div>' +
       '<h2 class="rv">Counting the Days</h2>' +
       '<div class="cd rv" id="cd"><div><b id="cD">0</b><small>Days<span>أيام</span></small></div><div><b id="cH">0</b><small>Hours<span>ساعات</span></small></div><div><b id="cM">0</b><small>Minutes<span>دقائق</span></small></div><div><b id="cS">0</b><small>Seconds<span>ثوانٍ</span></small></div></div>' +
       '<p class="foot rv">' + esc(C.closingDate) + " · IN SHA ALLAH</p></section>" +
-
-    '<section class="sec celeb" id="ceremony"><span class="arpill rv" lang="ar" dir="rtl">عقد النكاح</span><h2 class="t rv">The Nikah Ceremony</h2>' +
-      '<p class="celeb-sub rv">Join us as we begin this blessed journey</p>' +
-      '<div class="evs"><article class="ev feat rv"><span class="ico">' + ICON.rings + '</span><h3>Nikah</h3><div class="rule2"><i></i></div>' +
-        '<div class="bigdate"><small>' + esc(R.dayName) + '</small><b>17</b><small>January 2027</small></div>' +
-        '<div class="row"><span class="ri">' + ICON.pin + '</span><div><small>Venue <em lang="ar" dir="rtl">المكان</em></small><p>' + esc(R.venue) + '</p><span class="loc">' + esc(R.location) + '</span></div></div>' +
-        '<a class="cta" target="_blank" rel="noopener" href="' + R.mapsUrl + '">Get Directions</a>' +
-        '<a class="link" target="_blank" rel="noopener" href="' + calLink() + '">Add to Calendar' + arrow + '</a>' +
-      '</article>' +
-      '</article></div></section>' +
 
     '<section class="sec memories" id="memories"><h2 class="mt rv">' + esc(C.memories.title) + '</h2><p class="celeb-sub rv">' + esc(C.memories.sub) + '</p>' +
       '<div class="mem"><figure class="m1 rv"><img src="' + C.memories.portrait + '" alt="Abidh and Farzeena as children" loading="lazy" width="1092" height="953"></figure>' +

@@ -29,7 +29,7 @@ window.WEDDING = {
     countdownTarget: "2027-01-17T00:00:00+05:30"   // start of the day, IST
   },
 
-  noGiftNote: "With warm regards, we kindly request that no gifts be brought. Your presence and prayers are the only blessing we seek.",
+  noGiftNote: "Your presence is our greatest gift.",
 
   /* “With Warm Regards” */
   regards: [

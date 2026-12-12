@@ -40,7 +40,8 @@
     '<section class="sec" id="invitation"><div class="card">' + medal +
       '<p class="eyebrow rv">In the name of Allah, the Most Gracious, the Most Merciful</p>' +
       '<figure class="ayah rv"><p class="arabic" lang="ar" dir="rtl">' + C.ayahArabic + "</p><blockquote>" + esc(C.ayahEnglish) + "</blockquote><figcaption>" + esc(C.ayahRef) + "</figcaption></figure>" +
-      '<div class="blessbox rv"><p class="arabic" lang="ar" dir="rtl">بَارَكَ ٱللَّٰهُ لَهُمَا</p><p class="names">' + esc(B.parentsShort) + " &amp; " + esc(G.parentsShort) + '</p>' +
+      '<div class="blessbox rv">' +
+        // '<p class="arabic" lang="ar" dir="rtl">بَارَكَ ٱللَّٰهُ لَهُمَا</p><p class="names">' + esc(B.parentsShort) + " &amp; " + esc(G.parentsShort) + '</p>' +
         '<p class="ann">With the grace and blessings of Almighty Allah, <strong style="font-weight:400">' + esc(names(B)) + '</strong> are delighted to announce the forthcoming wedding of their <b>beloved daughter</b>.</p></div>' +
       '<div class="person rv"><h2>' + esc(B.name) + '</h2><p class="ar">' + esc(B.arabic) + '</p><p class="parents">' + esc(B.parentsLine) + "</p><address>" + lines(B.address) + "</address>" + grand(B) + "</div>" +
       '<div class="amp rv">&amp;</div>' +

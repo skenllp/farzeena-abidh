@@ -1,7 +1,7 @@
 /* ===== EDIT EVERYTHING HERE ===== */
 window.WEDDING = {
   siteTitle: "Farzeena & Abidh — The Wedding Invitation",
-  shareText: "With the blessings of Allah, we invite you to the wedding of Farzeena & Abidh — Nikah on Sunday, 17 January 2027 at A H Regency, Kanjirakod.",
+  shareText: "With the blessings of Allah, we invite you to the wedding of Farzeena & Abidh — Nikah on Sunday, 17 January 2027 at AH Regency, Kanjirakod.",
 
   bride: { name: "Farzeena P.A.", first: "Farzeena", arabic: "فرزينة",
            parentsLine: "Daughter of Mr. Abdul Azeez P.H. & Mrs. Shakeela K.A.",
@@ -24,8 +24,8 @@ window.WEDDING = {
   /* The Nikah is the main event. No time is shown. */
   nikah: {
     dateISO: "2027-01-17", dayName: "Sunday", dateLong: "Sunday, 17 January 2027",
-    venue: "A H Regency", location: "Kanjirakod",
-    mapsUrl: "https://maps.app.goo.gl/cUKJqzggBdAQgmGG8",   // Nikah location (A H Regency, Kanjirakod)
+    venue: "AH Regency", location: "Kanjirakod",
+    mapsUrl: "https://maps.app.goo.gl/cUKJqzggBdAQgmGG8",   // Nikah location (AH Regency, Kanjirakod)
     countdownTarget: "2027-01-17T00:00:00+05:30"   // start of the day, IST
   },
 

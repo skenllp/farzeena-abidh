@@ -47,7 +47,7 @@
       '<div class="person rv" style="margin-top:1.2rem"><h3>' + esc(G.name) + '</h3><p class="ar">' + esc(G.arabic) + '</p><p class="parents">' + esc(G.parentsLine) + "</p><address>" + lines(G.address) + "</address>" + grand(G) + "</div>" + div +
       '<p class="ann rv">With the blessings of Allah, you are warmly invited to the Nikah ceremony</p>' +
       '<div class="pill rv"><small>' + esc(R.dayName) + '</small><span class="d"><b>17</b><small>January 2027</small></span><small>Nikah</small></div>' +
-      '<p class="venue rv">' + esc(R.venue) + '</p><p class="place rv">' + esc(R.location) + "</p>" +
+      '<div class="venuebox hl rv"><p class="venue">' + esc(R.venue) + '</p><p class="place">' + esc(R.location) + "</p></div><br>" +
       '<a class="link rv" target="_blank" rel="noopener" href="' + R.mapsUrl + '">View Location' + arrow + "</a>" +
     "</div></section>" +
 
@@ -69,7 +69,7 @@
       '<figure class="m3 rv"><img src="' + C.memories.proposal + '" alt="Abidh offering Farzeena a bouquet, illustrated keepsake" loading="lazy" width="941" height="756"></figure></div></section>' +
 
     '<section class="sec" id="blessings"><div class="reg">' +
-      '<p class="nogift rv">' + esc(C.noGiftNote) + '</p><div class="dv rv"><span></span><i></i><span></span></div><p class="invite-line rv">' + esc(C.inviteLine) + '</p><p class="dua rv">' + esc(C.dua) + "</p>" +
+      '<p class="nogift hl rv">' + esc(C.noGiftNote) + '</p><div class="dv rv"><span></span><i></i><span></span></div><p class="invite-line rv">' + esc(C.inviteLine) + '</p><p class="dua rv">' + esc(C.dua) + "</p>" +
       '<p class="regards-t rv">With Warm Regards</p>' +
       C.regards.map(function (r) { return '<div class="from rv">' + (r.label ? '<small>' + esc(r.label) + '</small>' : "") + r.names.map(function (n) { return '<p class="pp">' + esc(n) + "</p>"; }).join("") + "</div>"; }).join("") +
       '<p class="end rv"><img class="end-medal" src="assets/img/monogram.webp" alt="" width="70" height="70"><br>' + esc(C.closingDate) + "</p></div></section>";
